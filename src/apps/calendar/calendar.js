@@ -106,7 +106,7 @@ export class Calendar extends AppWindow {
 
   showAgenda() {
     const { year, month, selectedDay } = this;
-    const dow = new Date(year, month, selectedDay).getDay();
+    const dow = (new Date(year, month, selectedDay).getDay() + 6) % 7;
     const events = this.eventsFor(selectedDay);
 
     this.$('.agenda-date').innerHTML = `

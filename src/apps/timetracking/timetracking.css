@@ -1,0 +1,111 @@
+.tt {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.tt-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tt-title { font-weight: 700; font-size: 1rem; letter-spacing: .02em; }
+.tt-sub { color: var(--fg-dim); font-size: .85rem; margin-top: 2px; }
+
+.tt-filters { display: flex; gap: 10px; }
+
+.tt-field {
+  display: grid;
+  gap: 3px;
+  font-size: .75rem;
+  color: var(--fg-dim);
+}
+
+.tt-select {
+  height: 32px;
+  min-width: 140px;
+  padding: 0 28px 0 10px;
+  font: inherit;
+  font-size: .88rem;
+  color: var(--fg);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+}
+.tt-select:hover { background: var(--hover); }
+.tt-select:focus { border-color: var(--accent); }
+.tt-select option { background: #262833; color: var(--fg); }
+
+.tt-content {
+  min-height: 0;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .03);
+  overflow: hidden;
+}
+
+.tt-scroll { height: 100%; overflow: auto; }
+
+.tt-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tt-table th,
+.tt-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--stroke);
+  white-space: nowrap;
+}
+.tt-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #262833;
+  color: var(--fg-dim);
+  font-weight: 600;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.tt-table tbody tr:hover td { background: var(--hover); }
+
+.tt-mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
+.tt-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: .75rem;
+  padding: 1px 8px;
+  border: 1px solid transparent;
+}
+.tt-badge.ok { background: rgba(61, 190, 123, .14); color: #8bf0b9; border-color: rgba(61, 190, 123, .35); }
+.tt-badge.warn { background: rgba(255, 180, 90, .14); color: #ffd39e; border-color: rgba(255, 180, 90, .35); margin-right: 6px; }
+
+.tt-notes {
+  padding: 10px 12px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: .85rem;
+  color: #ffd39e;
+  display: grid;
+  gap: 4px;
+}
+
+.tt-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--fg-dim);
+}
+
+.tt-status {
+  font-size: .78rem;
+  color: var(--fg-dim);
+  padding: 0 2px;
+}

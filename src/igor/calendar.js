@@ -3,14 +3,25 @@
 // Jeder Eintrag: { time (optional, "HH:MM"), title, note (optional) }
 
 export const CAL_EVENTS = {
-  '11-13': [
-    { time: '19:00', title: 'Platzhalter: Abend, an dem alles schiefging', note: 'Ort noch offen' },
-    { time: '23:30', title: 'Platzhalter: Letzter Anruf', note: 'Absender unbekannt' },
+  '12-11': [
+    { title: 'Leonardo bzgl. Plätzchen befragen' },
+  ],
+  '12-14': [
+    { title: 'Vorbereitung Tag X?' },
+  ],
+  '12-16': [
+    { title: 'Stempelkarten-Kontrolle' },
+  ],
+  '12-18': [
+    { title: 'Tag X' },
+  ],
+  '12-20': [
+    { title: 'Mit den Rentieren anfreunden' },
+  ],
+  '12-21': [
+    { title: 'Testschlittenfahrt', note: 'Kann ja nicht so schwer sein' },
   ],
   '12-24': [
-    { time: '18:00', title: 'Platzhalter: Weihnachten (angeblich)' },
-  ],
-  '01-01': [
-    { title: 'Platzhalter: Neujahrsvorsatz - keine Morde mehr' },
+    { title: 'GESCHENKE' },
   ],
 };
