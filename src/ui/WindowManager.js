@@ -53,9 +53,10 @@ function makeResizable(win, grip, container) {
  * Maximieren, Schliessen und die Taskleisten-Buttons.
  */
 export class WindowManager {
-  constructor({ container, taskbar }) {
+  constructor({ container, taskbar, contextMenu }) {
     this.container = container;
     this.taskbar = taskbar;
+    this.contextMenu = contextMenu;
     this.z = 10;
     this.activeId = null;
     this.entries = new Map(); // id -> { app, el, btn, minimized }
@@ -189,6 +190,34 @@ export class WindowManager {
 
     makeDraggable(el, $('.win-title', el), { hasMaximized: () => el.classList.contains('maximized') });
     makeResizable(el, $('.resize-grip', el), this.container);
+
+    el.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      this.focus(id);
+
+      const target = e.target;
+      const inTitle = !!target.closest('.win-title');
+      const appItems = app.contextMenuItems?.(e.clientX, e.clientY, target) ?? [];
+
+      if (inTitle) {
+        const items = [
+          ...(appItems?.length ? [...appItems, '---'] : []),
+          { label: 'Minimieren', onClick: () => this.minimize(id) },
+          { label: 'Maximieren / Wiederherstellen', onClick: () => this.toggleMaximize(id) },
+          { label: 'Schließen', onClick: () => this.close(id) },
+        ];
+        this.contextMenu?.open({ x: e.clientX, y: e.clientY, items });
+        return;
+      }
+
+      if (appItems?.length) {
+        this.contextMenu?.open({ x: e.clientX, y: e.clientY, items: appItems });
+        return;
+      }
+
+      this.contextMenu?.close();
+    });
+
     return el;
   }
 

@@ -6,6 +6,7 @@ import { Desktop } from './ui/Desktop.js';
 import { StartMenu } from './ui/StartMenu.js';
 import { APPS } from './apps/index.js';
 import { DISPLAY_NAME, PC_NAME } from './igor/index.js';
+import { ContextMenu } from './ui/ContextMenu.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -25,7 +26,8 @@ onTick((now) => {
 });
 
 // ---------- Fenster, Desktop, Startmenue ----------
-const wm = new WindowManager({ container: $('#windows'), taskbar: $('#task-buttons') });
+const ctx = new ContextMenu();
+const wm = new WindowManager({ container: $('#windows'), taskbar: $('#task-buttons'), contextMenu: ctx });
 const appById = Object.fromEntries(APPS.map((A) => [A.id, A]));
 
 function openApp(id) {
@@ -57,5 +59,8 @@ function logout() {
   loginScreen.hidden = false;
   login.lock();
 }
+
+// natives Browser-Kontextmenü aus: stattdessen eigenes OS-Menüsystem
+window.addEventListener('contextmenu', (e) => e.preventDefault());
 
 if (hasSession()) showDesktop();

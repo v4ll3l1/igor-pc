@@ -33,10 +33,14 @@ export const ROOT = folder('Igor', [
 
   folder('Bilder', [
     folder('Urlaub', [
-      file('strand_1.jpg', { kind: 'image', size: '2,1 MB', modified: '14.08.2026 12:30', mime: 'image/jpeg' }),
-      file('strand_2.jpg', { kind: 'image', size: '1,9 MB', modified: '14.08.2026 12:31', mime: 'image/jpeg' }),
+      file('strand_1.jpg', { kind: 'image', size: '2,1 MB', modified: '14.08.2026 12:30', mime: 'image/jpeg', src: '/src/assets/gallery-urlaub-1.jpg' }),
+      file('strand_2.jpg', { kind: 'image', size: '1,9 MB', modified: '14.08.2026 12:31', mime: 'image/jpeg', src: '/src/assets/gallery-urlaub-2.jpg' }),
     ]),
-    file('foto_platzhalter.jpg', { kind: 'image', size: '2,4 MB', modified: '10.11.2026 20:05', mime: 'image/jpeg' }),
+    folder('Familie', [
+      file('familie_1.jpg', { kind: 'image', size: '1,5 MB', modified: '11.10.2026 09:14', mime: 'image/jpeg', src: '/src/assets/gallery-familie-1.jpg' }),
+      file('familie_2.jpg', { kind: 'image', size: '1,7 MB', modified: '11.10.2026 09:16', mime: 'image/jpeg', src: '/src/assets/gallery-familie-2.jpg' }),
+    ]),
+    file('foto_platzhalter.jpg', { kind: 'image', size: '2,4 MB', modified: '10.11.2026 20:05', mime: 'image/jpeg', src: '/src/assets/gallery-root.jpg' }),
   ]),
 
   folder('Videos', [

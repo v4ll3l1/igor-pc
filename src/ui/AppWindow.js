@@ -50,4 +50,7 @@ export class AppWindow {
   focus() { this.manager.focus(this.constructor.id); }
   minimize() { this.manager.minimize(this.constructor.id); }
   close() { this.manager.close(this.constructor.id); }
+
+  /** Kontextmenü-Einträge der App an Position x/y. Mit null wird kein Menü gezeigt. */
+  contextMenuItems(_x, _y, _target) { return null; }
 }
