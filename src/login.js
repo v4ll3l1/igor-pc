@@ -1,4 +1,4 @@
-import { USERNAME, PASSWORD } from './igor/index.js';
+import { USERNAME, PASSWORD, PASSWORD_HINT } from './igor/index.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -18,6 +18,12 @@ export function initLogin({ onSuccess }) {
   const userInput = $('#username');
   const passInput = $('#password');
   const errorEl = $('#login-error');
+  const hintEl = $('#login-hint');
+
+  if (hintEl) {
+    hintEl.hidden = !PASSWORD_HINT;
+    hintEl.textContent = PASSWORD_HINT;
+  }
 
   let unlocked = false;
 

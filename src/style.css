@@ -197,6 +197,14 @@ input, textarea {
 }
 .pw-submit:hover { filter: brightness(1.1); }
 .login-error { margin: 0; color: #ffb3bb; font-size: .9rem; text-align: center; }
+.login-hint {
+  margin: 2px 0 0;
+  color: var(--fg-dim);
+  font-size: .86rem;
+  text-align: center;
+  line-height: 1.35;
+  white-space: pre-line;
+}
 
 .login-card.shake { animation: shake .4s; }
 @keyframes shake {

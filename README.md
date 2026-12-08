@@ -6,6 +6,7 @@ A small desktop-style web app (Vite) with windowed apps, start menu, and a virtu
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 
@@ -14,6 +15,20 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## Login / Profile via environment
+
+The login/profile values are configured via Vite env vars in `.env`:
+
+- `VITE_IGOR_USERNAME`
+- `VITE_IGOR_PASSWORD`
+- `VITE_IGOR_PASSWORD_HINT`
+- `VITE_IGOR_DISPLAY_NAME`
+- `VITE_IGOR_PC_NAME`
+
+Start by copying `.env.example` to `.env` and adjust values as needed.
+
+Note: this is still a frontend app, so these values are bundled client-side for production builds and are not secure secrets.
 
 ## Apps
 
