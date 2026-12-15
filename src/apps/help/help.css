@@ -1,0 +1,71 @@
+.hp { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.hp-step {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 28px 10px;
+  text-align: center;
+}
+.hp-icon { font-size: 2.8rem; line-height: 1.2; }
+.hp-title { margin: 6px 0 12px; font-size: 1.25rem; font-weight: 600; }
+
+.hp-text { max-width: 420px; margin: 0 auto; font-size: 14px; line-height: 1.55; color: var(--fg); }
+.hp-text p { margin: 0 0 10px; }
+.hp-text b { color: #fff; }
+.hp-try { color: var(--accent); font-weight: 600; }
+
+.hp-keys { margin: 6px auto 0; padding: 0; list-style: none; text-align: left; display: grid; gap: 6px; }
+.hp-keys li { padding: 6px 10px; background: rgba(255, 255, 255, .05); border-radius: 8px; }
+.hp-text kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  margin-right: 2px;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  color: var(--fg);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid var(--stroke);
+  border-radius: 5px;
+}
+
+.hp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, .2);
+  border-top: 1px solid var(--stroke);
+}
+
+.hp-btn {
+  min-width: 96px;
+  height: 32px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hp-btn:hover:not(:disabled) { background: var(--hover); }
+.hp-btn:disabled { opacity: .35; cursor: default; }
+.hp-btn.primary { color: #06202e; font-weight: 600; background: var(--accent); border-color: transparent; }
+.hp-btn.primary:hover { filter: brightness(1.1); background: var(--accent); }
+
+.hp-dots { display: flex; gap: 7px; }
+.hp-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  background: rgba(255, 255, 255, .25);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.hp-dot.active { width: 22px; border-radius: 5px; background: var(--accent); }

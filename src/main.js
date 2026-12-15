@@ -54,7 +54,13 @@ function showDesktop() {
   desktopScreen.hidden = false;
 }
 
-const login = initLogin({ onSuccess: showDesktop });
+const login = initLogin({
+  onSuccess: () => {
+    showDesktop();
+    // Nach jedem echten Login die Bedienungshilfe zeigen (nicht beim Neuladen mit aktiver Sitzung)
+    wm.open(appById.help);
+  },
+});
 
 function logout() {
   start.close();

@@ -12,6 +12,7 @@
  *     static width = 380;           // optional: Startbreite in px
  *     static height = 300;          // optional: Starthoehe in px
  *     static flush = true;          // optional: Inhalt ohne Innenabstand bis an den Rand
+ *     static center = true;         // optional: beim Oeffnen mittig auf dem Desktop
  *
  *     render() {                    // HTML fuer den Inhalt
  *       return `<p>Hallo</p>`;
@@ -30,6 +31,7 @@ export class AppWindow {
   static width = 460;
   static height = null;
   static flush = false;
+  static center = false;
 
   constructor(manager) {
     this.manager = manager;

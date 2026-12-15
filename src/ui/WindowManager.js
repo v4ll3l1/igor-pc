@@ -24,28 +24,57 @@ function makeDraggable(win, handle, { hasMaximized }) {
   handle.addEventListener('pointercancel', stop);
 }
 
-/** Groesse aendern am Griff unten rechts. */
-function makeResizable(win, grip, container) {
-  let sx, sy, ow, oh, resizing = false;
-  grip.addEventListener('pointerdown', (e) => {
-    if (win.classList.contains('maximized')) return;
-    e.preventDefault();
-    resizing = true;
-    sx = e.clientX; sy = e.clientY;
-    ow = win.offsetWidth; oh = win.offsetHeight;
-    grip.setPointerCapture(e.pointerId);
+const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+
+/**
+ * Groesse aendern an allen Kanten und Ecken. Jeder Griff hat data-dir aus n/s/e/w
+ * (Ecken kombiniert, z. B. "ne"). Bei n/w wandert die linke/obere Kante mit.
+ */
+function makeResizable(win, container) {
+  win.querySelectorAll('.rz').forEach((handle) => {
+    const dir = handle.dataset.dir;
+    let start = null;
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (win.classList.contains('maximized')) return;
+      e.preventDefault();
+      start = {
+        x: e.clientX, y: e.clientY,
+        left: win.offsetLeft, top: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight,
+      };
+      handle.setPointerCapture(e.pointerId);
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      let { left, top, w, h } = start;
+
+      // Nicht ueber den Desktop-Rand hinaus
+      if (dir.includes('e')) w = clamp(start.w + dx, MIN_W, container.clientWidth - start.left - 8);
+      if (dir.includes('s')) h = clamp(start.h + dy, MIN_H, container.clientHeight - start.top - 8);
+      if (dir.includes('w')) {
+        const right = start.left + start.w;
+        left = clamp(start.left + dx, 0, right - MIN_W);
+        w = right - left;
+      }
+      if (dir.includes('n')) {
+        const bottom = start.top + start.h;
+        top = clamp(start.top + dy, 0, bottom - MIN_H);
+        h = bottom - top;
+      }
+
+      win.style.left = left + 'px';
+      win.style.top = top + 'px';
+      win.style.width = w + 'px';
+      win.style.height = h + 'px';
+    });
+
+    const stop = () => { start = null; };
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
   });
-  grip.addEventListener('pointermove', (e) => {
-    if (!resizing) return;
-    // Nicht ueber den Desktop-Rand hinaus
-    const maxW = container.clientWidth - win.offsetLeft - 8;
-    const maxH = container.clientHeight - win.offsetTop - 8;
-    win.style.width = Math.max(MIN_W, Math.min(ow + e.clientX - sx, maxW)) + 'px';
-    win.style.height = Math.max(MIN_H, Math.min(oh + e.clientY - sy, maxH)) + 'px';
-  });
-  const stop = () => { resizing = false; };
-  grip.addEventListener('pointerup', stop);
-  grip.addEventListener('pointercancel', stop);
 }
 
 /**
@@ -83,6 +112,13 @@ export class WindowManager {
     el.style.top = 50 + offset + 'px';
 
     this.container.appendChild(el);
+
+    // Optional mittig auf dem Desktop (static center = true), erst nach dem Einhaengen messbar
+    if (AppClass.center) {
+      el.style.left = Math.max(0, (this.container.clientWidth - el.offsetWidth) / 2) + 'px';
+      el.style.top = Math.max(0, (this.container.clientHeight - 76 - el.offsetHeight) / 2) + 'px';
+    }
+
     this.entries.set(id, { app, el, btn, minimized: false });
     this.focus(id);
     return app;
@@ -179,7 +215,8 @@ export class WindowManager {
         </span>
       </div>
       <div class="win-content"></div>
-      <div class="resize-grip" title="Größe ändern" aria-hidden="true"></div>`;
+      ${['n', 's', 'e', 'w', 'ne', 'nw', 'sw'].map((d) => `<div class="rz rz-${d}" data-dir="${d}" aria-hidden="true"></div>`).join('')}
+      <div class="rz resize-grip" data-dir="se" title="Größe ändern" aria-hidden="true"></div>`;
 
     $('.win-name', el).textContent = app.title;
 
@@ -192,7 +229,7 @@ export class WindowManager {
     });
 
     makeDraggable(el, $('.win-title', el), { hasMaximized: () => el.classList.contains('maximized') });
-    makeResizable(el, $('.resize-grip', el), this.container);
+    makeResizable(el, this.container);
 
     el.addEventListener('contextmenu', (e) => {
       e.preventDefault();

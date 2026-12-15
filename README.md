@@ -39,6 +39,7 @@ Note: this is still a frontend app, so these values are bundled client-side for 
 - `Browser`
 - `Zeiterfassung` (time tracking terminals)
 - `Papierkorb` (restorable files, progress saved in `localStorage`)
+- `Hilfe` ("Erste Schritte" guide, opens automatically after every login; steps in `src/apps/help/help.js`)
 
 ## Gallery behavior
 
