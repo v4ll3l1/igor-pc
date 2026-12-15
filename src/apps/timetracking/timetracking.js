@@ -109,7 +109,7 @@ const TERMINALS = [
   },
 ];
 
-const DEFAULT_TERMINAL = 't02';
+const DEFAULT_TERMINAL = 't01';
 
 export class TimeTracking extends AppWindow {
   static id = 'timetracking';

@@ -26,7 +26,6 @@ const QUESTIONS = [
   { id: 'tatort', label: 'Wo fand die Tat statt?', type: 'text' },
   { id: 'tatzeit', label: 'Wann fand die Tat statt?', type: 'text' },
   { id: 'tatwaffe', label: 'Womit wurde die Tat begangen?', type: 'text' },
-  { id: 'motiv', label: 'Was war das Motiv?', type: 'textarea' },
   { id: 'ablauf', label: 'Wie lief die Tat ab?', type: 'textarea' },
   { id: 'beweise', label: 'Welche Beweise stützen eure Lösung?', type: 'textarea' },
 ];
