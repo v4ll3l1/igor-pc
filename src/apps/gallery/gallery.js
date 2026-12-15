@@ -13,6 +13,17 @@ const albumsIn = (picturesRoot) => picturesRoot.children
   .map((folder) => ({ folder, images: albumImages(folder) }))
   .sort((a, b) => a.folder.name.localeCompare(b.folder.name, 'de'));
 
+/** Virtuelles Album mit den Bildern aller echten Alben. */
+const ALL_ALBUM = 'Alle Bilder';
+
+/** "TT.MM.JJJJ hh:mm" -> sortierbarer Schluessel "JJJJMMTThhmm". */
+const dateKey = (img) => {
+  const m = img.modified?.match(/(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})/);
+  return m ? `${m[3]}${m[2]}${m[1]}${m[4]}${m[5]}` : '';
+};
+
+const byDate = (a, b) => dateKey(a).localeCompare(dateKey(b)) || a.name.localeCompare(b.name, 'de');
+
 export class Gallery extends AppWindow {
   static id = 'gallery';
   static title = 'Galerie';
@@ -105,7 +116,11 @@ export class Gallery extends AppWindow {
     const root = this.picturesRoot;
     if (!root || root.type !== 'folder') return [];
     // Wichtig: nur Unterordner als Alben. Dateien in Bilder/ werden ignoriert.
-    return albumsIn(root);
+    const albums = albumsIn(root);
+    if (!albums.length) return [];
+
+    const all = albums.flatMap((a) => a.images).sort(byDate);
+    return [{ folder: { name: ALL_ALBUM }, images: all, icon: '🗂️' }, ...albums];
   }
 
   currentAlbum() {
@@ -134,9 +149,9 @@ export class Gallery extends AppWindow {
       return;
     }
 
-    wrap.innerHTML = albums.map(({ folder, images }) => `
+    wrap.innerHTML = albums.map(({ folder, images, icon }) => `
       <button class="ga-album${folder.name === this.albumName ? ' active' : ''}" data-album="${esc(folder.name)}">
-        <span class="ga-album-ico">📁</span>
+        <span class="ga-album-ico">${icon ?? '📁'}</span>
         <span class="ga-album-name">${esc(folder.name)}</span>
         <span class="ga-album-count">${images.length}</span>
       </button>`).join('');

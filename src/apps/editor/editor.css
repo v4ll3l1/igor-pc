@@ -1,0 +1,95 @@
+.ed { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Werkzeugleiste */
+.ed-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--fg-dim);
+  background: rgba(0, 0, 0, .18);
+  border-bottom: 1px solid var(--stroke);
+}
+.ed-open { display: flex; align-items: center; gap: 8px; }
+.ed-select {
+  height: 28px;
+  min-width: 260px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--fg);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+}
+.ed-select:hover { background: var(--hover); }
+.ed-select:focus { border-color: var(--accent); }
+.ed-select option { background: #262833; color: var(--fg); }
+
+/* Textbereich mit Zeilennummern */
+.ed-body { flex: 1; min-height: 0; display: flex; position: relative; background: rgba(0, 0, 0, .25); }
+
+.ed-gutter,
+.ed-text {
+  font-family: "Cascadia Code", "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.ed-gutter {
+  flex: 0 0 auto;
+  min-width: 44px;
+  box-sizing: border-box;
+  /* Unten extra Platz, damit die Nummern trotz horizontaler Scrollleiste synchron bleiben */
+  padding: 10px 10px 40px 8px;
+  overflow: hidden;
+  text-align: right;
+  color: var(--fg-dim);
+  opacity: .6;
+  border-right: 1px solid var(--stroke);
+}
+.ed-gutter div { height: 20px; }
+
+.ed-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--fg);
+  white-space: pre;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.ed-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--fg-dim);
+}
+.ed:not(.no-file) .ed-empty { display: none; }
+.ed.no-file .ed-gutter,
+.ed.no-file .ed-text { display: none; }
+
+/* Statusleiste */
+.ed-status {
+  display: flex;
+  gap: 18px;
+  padding: 5px 12px;
+  font-size: 11px;
+  color: var(--fg-dim);
+  background: rgba(0, 0, 0, .22);
+  border-top: 1px solid var(--stroke);
+}
+.ed-status .ed-pos { margin-right: auto; }

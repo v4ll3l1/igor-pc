@@ -62,10 +62,13 @@ export class WindowManager {
     this.entries = new Map(); // id -> { app, el, btn, minimized }
   }
 
-  /** Oeffnet eine App (Klasse). Ist sie schon offen, wird sie nach vorne geholt. */
+  /** Oeffnet eine App (Klasse) und gibt die Instanz zurueck. Ist sie schon offen, wird sie nach vorne geholt. */
   open(AppClass) {
     const id = AppClass.id;
-    if (this.entries.has(id)) return this.focus(id);
+    if (this.entries.has(id)) {
+      this.focus(id);
+      return this.entries.get(id).app;
+    }
 
     const app = new AppClass(this);
     const el = this.buildWindow(app, id);

@@ -20,6 +20,10 @@ export function findNodeIn(root, path) {
   return node;
 }
 
+/** Event, wenn sich das Dateisystem zur Laufzeit aendert (z. B. Wiederherstellen aus dem Papierkorb). */
+export const FS_CHANGED = 'igor:fs-changed';
+export const notifyFsChanged = () => window.dispatchEvent(new Event(FS_CHANGED));
+
 const ICONS = {
   folder: '📁', text: '📝', image: '🖼️', video: '🎞️',
   archive: '🗜️', document: '📄', app: '⚙️', other: '📄',

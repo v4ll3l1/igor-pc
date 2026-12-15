@@ -1,5 +1,6 @@
 import { Nachbarschaftsblatt } from './nachbarschaftsblatt/Nachbarschaftsblatt.js';
 import { Rezeptbox } from './rezeptbox/Rezeptbox.js';
+import { NordpolPolizei } from './nordpol-polizei/NordpolPolizei.js';
 import { HTML_SITES } from './htmlsites.js';
 
 /**
@@ -7,7 +8,7 @@ import { HTML_SITES } from './htmlsites.js';
  *  - Klassen (Nachbarschaftsblatt, Rezeptbox): volle Kontrolle ueber Logik und JS
  *  - HTML-Ordner unter src/sites/html/: einfach Dateien ablegen, siehe htmlsites.js
  */
-export const SITES = [Nachbarschaftsblatt, Rezeptbox, ...HTML_SITES];
+export const SITES = [NordpolPolizei, Nachbarschaftsblatt, Rezeptbox, ...HTML_SITES];
 
 const stripWww = (host) => host.toLowerCase().replace(/^www\./, '');
 

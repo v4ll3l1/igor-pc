@@ -25,7 +25,9 @@ export function renderPreview(node) {
   const info = meta([['Größe', node.size], ['Geändert', node.modified], ['Typ', node.mime ?? KIND_LABELS[node.kind]]]);
 
   if (node.kind === 'text') {
-    return `${head}${info}<div class="pv-code">${codeLines(node.content ?? '')}</div>`;
+    return `${head}${info}
+      <div class="pv-actions"><button class="pv-open">&#128466;&#65039; Im Editor öffnen</button></div>
+      <div class="pv-code">${codeLines(node.content ?? '')}</div>`;
   }
   if (node.kind === 'image') {
     return `${head}${info}<div class="pv-image">BILD-PLATZHALTER</div>`;

@@ -5,6 +5,7 @@
 //  files.js     Dateisystem (Ordner, Dateien, Textinhalte) + Seitenleiste
 //  calendar.js  Kalendertermine
 //  browser.js   Browser-Favoriten
+//  trash.js     Papierkorb (Dateien, die man wiederherstellen kann)
 //
 //  Die Fiktiven Webseiten liegen extra in src/sites/ (eigene Domains).
 //  Die Mechanik (Fenster, Apps, Dateisystem-Helfer) liegt NICHT hier.
@@ -17,6 +18,7 @@ export * from './profile.js';
 export * from './files.js';
 export * from './calendar.js';
 export * from './browser.js';
+export * from './trash.js';
 
 /** Knoten in Igors Dateisystem per Pfad (Array von Namen) oder null. */
 export const findNode = (path) => findNodeIn(ROOT, path);

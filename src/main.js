@@ -7,8 +7,12 @@ import { StartMenu } from './ui/StartMenu.js';
 import { APPS } from './apps/index.js';
 import { DISPLAY_NAME, PC_NAME } from './igor/index.js';
 import { ContextMenu } from './ui/ContextMenu.js';
+import { applySavedTrashState } from './os/trash.js';
 
 const $ = (sel) => document.querySelector(sel);
+
+// Bereits wiederhergestellte Papierkorb-Dateien zuruecklegen, bevor ein Fenster aufgeht
+applySavedTrashState();
 
 // Name und PC-Titel kommen aus src/igor/profile.js
 $('#start-user-name').textContent = DISPLAY_NAME;

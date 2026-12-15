@@ -12,7 +12,8 @@ const PERIODS = [
   { id: 'anomalies', label: 'Auffälligkeiten' },
 ];
 
-const row = (card, name, action, time) => ({ card, name, action, time, status: 'OK' });
+// Optional als 5. Argument: { warn: true } zeigt in der Status-Spalte ein ⚠ statt OK.
+const row = (card, name, action, time, flags = {}) => ({ card, name, action, time, ...flags });
 
 // Terminal 02 = Export des Teams (Originaldaten, nicht veraendern).
 // Terminal 01/03 = neutrale Fuelldaten, damit die Anlage glaubwuerdig wirkt.
@@ -57,13 +58,13 @@ const TERMINALS = [
       row('0205', 'Gable', 'EIN', '08:02'),
       row('0210', 'Crumble', 'EIN', '08:04'),
       row('0204', 'Schnüffler', 'EIN', '08:05'),
-      row('0208', 'Crackle', 'EIN', '14:20'),
+      row('0208', 'Crackle', 'EIN', '14:20', { warn: true }),
       row('0206', 'Hans', 'AUS', '16:58'),
       row('0208', 'Crackle', 'AUS', '16:58'),
       row('0209', 'Frosty', 'AUS', '16:59'),
       row('0201', 'Evee', 'AUS', '17:00'),
       row('0207', 'Grimmel', 'AUS', '17:01'),
-      row('0208', 'Crackle', 'AUS', '17:02'),
+      row('0208', 'Crackle', 'AUS', '17:02', { warn: true }),
       row('0202', 'Pickle', 'AUS', '17:03'),
       row('0203', 'Meraki', 'AUS', '17:04'),
       row('0205', 'Gable', 'AUS', '17:05'),
@@ -210,7 +211,9 @@ export class TimeTracking extends AppWindow {
               <td>${esc(r.name)}</td>
               <td>${esc(r.action)}</td>
               <td class="tt-mono">${esc(r.time)}</td>
-              <td><span class="tt-badge ok">${esc(r.status)}</span></td>
+              <td>${r.warn
+                ? '<span class="tt-badge warn" aria-label="Warnung">⚠</span>'
+                : '<span class="tt-badge ok">OK</span>'}</td>
             </tr>`).join('')}
         </tbody>
       </table>

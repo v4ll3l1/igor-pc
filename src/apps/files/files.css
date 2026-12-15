@@ -120,6 +120,19 @@
 }
 .pv-meta dt { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-dim); }
 .pv-meta dd { margin: 3px 0 0; font-size: 12px; word-break: break-word; }
+.pv-actions { padding: 10px 14px; border-bottom: 1px solid var(--stroke); }
+.pv-open {
+  height: 28px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.pv-open:hover { background: var(--hover); border-color: var(--accent); }
 .pv-code {
   flex: 1;
   overflow: auto;

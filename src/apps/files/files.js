@@ -1,8 +1,9 @@
 import { AppWindow } from '../../ui/AppWindow.js';
 import { ROOT, SIDEBAR, findNode } from '../../igor/index.js';
-import { iconFor } from '../../os/filesystem.js';
+import { iconFor, FS_CHANGED } from '../../os/filesystem.js';
 import { esc } from '../../utils.js';
 import { renderPreview } from './preview.js';
+import { Editor, isTextFile } from '../editor/editor.js';
 import './files.css';
 
 /** Ordner zuerst, dann alphabetisch. */
@@ -75,12 +76,51 @@ export class Files extends AppWindow {
     this.$('.fm-cols').addEventListener('click', (e) => {
       const row = e.target.closest('.fm-row');
       if (!row) return;
-      this.path = [...this.path.slice(0, Number(row.dataset.depth)), row.dataset.name];
+      const path = this.rowPath(row);
+
+      // Doppelklick selbst erkennen: draw() ersetzt die Zeilen, dadurch ist 'dblclick' unzuverlaessig
+      const now = Date.now();
+      const key = path.join('/');
+      const isDouble = this.lastClickKey === key && now - this.lastClickAt < 350;
+      this.lastClickKey = key;
+      this.lastClickAt = now;
+
+      this.path = path;
       this.draw();
+      if (isDouble) this.openInEditor(path);
+    });
+
+    this.$('.fm-preview').addEventListener('click', (e) => {
+      if (e.target.closest('.pv-open')) this.openInEditor(this.path);
     });
 
     this.fm.addEventListener('keydown', (e) => this.onKey(e));
+    // Ohne Fokus-Wechsel neu zeichnen, damit z. B. der Papierkorb den Fokus behaelt
+    this.onFsChanged = () => { this.drawCrumbs(); this.drawColumns(); this.drawPreview(); };
+    window.addEventListener(FS_CHANGED, this.onFsChanged);
     this.draw();
+  }
+
+  unmount() {
+    window.removeEventListener(FS_CHANGED, this.onFsChanged);
+  }
+
+  rowPath(row) {
+    return [...this.path.slice(0, Number(row.dataset.depth)), row.dataset.name];
+  }
+
+  /** Textdatei im Editor anzeigen. Andere Dateitypen werden ignoriert. */
+  openInEditor(path) {
+    if (!isTextFile(findNode(path))) return;
+    this.manager.open(Editor)?.openFile(path);
+  }
+
+  contextMenuItems(_x, _y, target) {
+    const row = target.closest('.fm-row');
+    if (!row) return null;
+    const path = this.rowPath(row);
+    if (!isTextFile(findNode(path))) return null;
+    return [{ label: 'Im Editor öffnen', onClick: () => this.openInEditor(path) }];
   }
 
   // ---- Tastatur ----
@@ -93,6 +133,10 @@ export class Files extends AppWindow {
       this.path = this.path.slice(0, -1);
     } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
       const node = findNode(this.path);
+      if (e.key === 'Enter' && isTextFile(node)) {
+        this.openInEditor(this.path);
+        return;
+      }
       if (node?.type === 'folder' && node.children.length) {
         this.path = [...this.path, listOf(node)[0].name];
       }
