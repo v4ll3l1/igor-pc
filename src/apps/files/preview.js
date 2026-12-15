@@ -30,10 +30,10 @@ export function renderPreview(node) {
       <div class="pv-code">${codeLines(node.content ?? '')}</div>`;
   }
   if (node.kind === 'image') {
-    return `${head}${info}<div class="pv-image">BILD-PLATZHALTER</div>`;
-  }
-  if (node.kind === 'video') {
-    return `${head}${info}<div class="pv-image">&#9654; VIDEO-PLATZHALTER</div>`;
+    const img = node.src
+      ? `<img src="${esc(node.src)}" alt="${esc(node.name)}" loading="lazy">`
+      : '<span>&#128444;&#65039;</span>';
+    return `${head}${info}<div class="pv-image">${img}</div>`;
   }
   return `${head}${info}
     <div class="pv-none"><span>${iconFor(node)}</span>Keine Vorschau verfügbar</div>`;

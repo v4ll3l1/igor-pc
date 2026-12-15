@@ -41,6 +41,11 @@ function moveBack(index) {
   return entry;
 }
 
+/** Icon "voll" / "leer" umschalten (CSS-Klasse am body, siehe apps/trash/trash.css). */
+function updateTrashIcon() {
+  document.body.classList.toggle('trash-full', TRASH.length > 0);
+}
+
 /** Vom Spieler ausgeloest: wiederherstellen und den Fortschritt speichern. */
 export function restoreFromTrash(index) {
   const entry = moveBack(index);
@@ -48,6 +53,7 @@ export function restoreFromTrash(index) {
 
   const restored = loadRestored();
   if (!restored.includes(keyOf(entry))) saveRestored([...restored, keyOf(entry)]);
+  updateTrashIcon();
   notifyFsChanged();
   return entry;
 }
@@ -58,6 +64,7 @@ export function applySavedTrashState() {
   for (let i = TRASH.length - 1; i >= 0; i--) {
     if (restored.has(keyOf(TRASH[i]))) moveBack(i);
   }
+  updateTrashIcon();
 }
 
 /** Fortschritt loeschen. Wirkt nach dem Neuladen der Seite. */

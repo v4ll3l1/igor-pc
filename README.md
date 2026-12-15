@@ -63,6 +63,11 @@ Note: this is still a frontend app, so these values are bundled client-side for 
   To reset for the next group, run `localStorage.removeItem('igor-trash-restored')` in the browser console (or clear site data) and reload.
 - The report form on `polizei-nordpol.de` (Browser app) saves its draft in `localStorage` (key `igor-report-draft`).
   Players can clear it with the "Formular leeren" button. Questions are defined in `src/sites/nordpol-polizei/NordpolPolizei.js` (`QUESTIONS`).
+- Gallery images live in `public/gallery/` and must be registered in `src/igor/files.js` (`src` fields) to show up.
 
-- This project currently uses placeholder image assets duplicated from `src/assets/wallpaper.jpg` for gallery thumbnails.
-- Replace them in `src/assets/` and update `src/igor/files.js` (`src` fields) for real content.
+## Websites (Browser app)
+
+- `polizei-nordpol.de` – investigation report form (see above)
+- `nordpol-kurier.de` – local newspaper (filler)
+- `rezeptbox.de` – Christmas cookie recipes with tray calculator (filler)
+- `rentierhof-nordpol.de` – reindeer stable, plain HTML in `src/sites/html/` (filler)

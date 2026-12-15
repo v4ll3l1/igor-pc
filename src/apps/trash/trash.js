@@ -8,7 +8,8 @@ import './trash.css';
 export class Trash extends AppWindow {
   static id = 'trash';
   static title = 'Papierkorb';
-  static icon = '🗑️';
+  // Voll/leer per CSS-Klasse "trash-full" am body, siehe trash.css und os/trash.js
+  static icon = '<i class="trash-ico" aria-hidden="true">🗑️</i>';
   static width = 560;
   static height = 320;
 

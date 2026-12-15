@@ -16,62 +16,202 @@ const shot = (name, size) => {
   });
 };
 
+/** Textdatei. Die Groesse wird aus dem Inhalt berechnet. */
+const txt = (name, modified, lines) => {
+  const content = lines.join("\n");
+  const bytes = new TextEncoder().encode(content).length;
+  const size = bytes < 1024 ? `${bytes} B` : `${Math.round(bytes / 1024)} KB`;
+  return file(name, { kind: "text", size, modified, mime: "text/plain", content });
+};
+
+/** Datei ohne Vorschau (Dokument, Programm, Archiv, Musik, Video). */
+const blob = (name, kind, size, modified, mime) => file(name, { kind, size, modified, mime });
+
+// Fuellmaterial: Alltag von Igor (Reitverein, Nordpol, Privates).
+// Bewusst ohne Bezug zu den Raetseln, keine Termine/Zeiten rund um den 18.12.
 export const ROOT = folder("Igor", [
   folder("Dokumente", [
-    folder("Projekte", [
-      folder("Ideen", [
-        file("ideen.txt", {
-          kind: "text",
-          size: "1 KB",
-          modified: "02.11.2026 21:14",
-          mime: "text/plain",
-          content:
-            "Ideen (Platzhalter)\n\n- Irgendwas mit einem Dinner\n- Jemand ist nicht pünktlich\n- Der Butler weiß mehr, als er sagt",
-        }),
+    folder("Meraki Dressage", [
+      txt("trainingsplan_dezember.txt", "30.11.2026 21:12", [
+        "MERAKI DRESSAGE – Trainingsplan Dezember 2026",
+        "==============================================",
+        "",
+        "Di 01.12.  20:00  Dressur-Grundlagen (Halle)",
+        "Do 03.12.  20:00  Quadrille – Einzelfiguren",
+        "Di 08.12.  20:00  Quadrille – Durchlauf mit Musik",
+        "Do 10.12.  20:00  Ausritt Winterwald (Fotos!)",
+        "Di 15.12.  20:00  Quadrille – Generalprobe",
+        "Do 17.12.  20:00  Weihnachtsfeier im Stall 🎄",
+        "Di 22.12.  –      kein Training, frohe Feiertage!",
+        "",
+        "Dresscode Quadrille: rosa Pulli, helle Reithose, braunes Sattelzeug.",
+        "Pferde: nur Schimmel, sonst passt das Bild nicht.",
+        "",
+        "Wer nicht kann: bitte VORHER im Discord abmelden!!",
       ]),
-      file("todo.txt", {
-        kind: "text",
-        size: "412 B",
-        modified: "09.11.2026 08:03",
-        mime: "text/plain",
-        content:
-          "TODO (Platzhalter)\n\n[x] Einladungen verschicken\n[ ] Wein besorgen\n[ ] Alibi überprüfen\n[ ] Nicht vergessen: niemandem trauen",
-      }),
+      txt("quadrille_ablauf.txt", "08.12.2026 22:31", [
+        "Quadrille „Wintertraum“ – Ablauf",
+        "",
+        "1. Einreiten in Zweierreihe bei A, Mittellinie",
+        "2. Halten bei X, Grüßen (Hüte bleiben auf!)",
+        "3. Bei C teilen: Gruppe 1 rechte Hand, Gruppe 2 linke Hand",
+        "4. Ganze Bahn, bei K und F kreuzen – Reißverschluss, Abstand halten",
+        "5. Volten bei E und B, gleichzeitig",
+        "6. Schlangenlinie durch die ganze Bahn, vier Bögen",
+        "7. Auf der Mittellinie zusammenführen, Viererreihen",
+        "8. Halten bei G, Grüßen, Ende",
+        "",
+        "Musik: Winter-Medley, ca. 4:30 min",
+        "",
+        "Notiz an mich: bei 6. NICHT wieder zu früh abwenden 🙈",
+      ]),
+      txt("meine_pferde.txt", "21.10.2026 19:03", [
+        "Meine Pferde",
+        "",
+        "Nordlicht    Lusitano, Schimmel     Quadrille-Pferd, die Ruhe selbst",
+        "Eiskristall  Andalusier, Schimmel   Ersatzpferd, guckt gern in die Ecken",
+        "Zuckerwatte  Welsh Pony, Fuchs      nur zum Spaß, frisst alles",
+        "",
+        "Hufschmied alle 6 Wochen, nächster Termin im Januar.",
+        "Zuckerwatte NICHT neben den Lebkuchen anbinden. Nie wieder.",
+      ]),
+      blob("Vereinsregeln_Meraki.pdf", "document", "212 KB", "14.09.2025 18:50", "application/pdf"),
     ]),
-    file("notizen.txt", {
-      kind: "text",
-      size: "1 KB",
-      modified: "13.11.2026 18:47",
-      mime: "text/plain",
-      content: "Platzhalter-Text.\nHier kommt später Igors Notiz hin.",
-    }),
-    file("platzhalter_1.doc", {
-      kind: "document",
-      size: "24 KB",
-      modified: "05.11.2026 14:22",
-      mime: "application/msword",
-    }),
-    file("platzhalter_2.doc", {
-      kind: "document",
-      size: "31 KB",
-      modified: "06.11.2026 16:40",
-      mime: "application/msword",
-    }),
+
+    folder("Nordpol", [
+      txt("kantine_kw51.txt", "11.12.2026 16:02", [
+        "KANTINE NORDPOL – Speiseplan KW 51 (14.12.–18.12.)",
+        "",
+        "Mo  Grünkohl mit Kartoffeln | veggie: Kartoffelpuffer mit Apfelmus",
+        "Di  Kürbissuppe mit Laugenbrezel",
+        "Mi  Spaghetti Bolognese (Elfen- und Wichtelportion)",
+        "Do  Linseneintopf | Dessert: Bratapfel mit Vanillesauce",
+        "Fr  Fischstäbchen mit Kartoffelsalat",
+        "",
+        "Täglich: Lebkuchen-Theke und heißer Kakao (mit Sahne – ohne ist keine Option)",
+        "Bitte Tabletts zurückbringen. Ja, ALLE.",
+      ]),
+      txt("rundmail_winterdienst.txt", "07.12.2026 08:30", [
+        "Von:     Hausmeisterei Nordpol",
+        "An:      Alle",
+        "Betreff: Winterdienst / Schlittenparkplatz",
+        "",
+        "Liebe Kolleginnen und Kollegen,",
+        "",
+        "ab sofort räumt die Schneefräse den Hof jeden Morgen ab 6 Uhr.",
+        "Bitte parkt eure Schlitten NICHT vor der Ausfahrt der Schneefräse.",
+        "Wer zugeparkt wird, wird eingeschneit. Das ist keine Drohung, das ist Physik.",
+        "",
+        "Außerdem: Im Fundbüro (Kiste neben der Kantine) liegen inzwischen",
+        "214 einzelne Fäustlinge. Keiner passt zu einem anderen.",
+        "Wir vermuten Comet.",
+        "",
+        "Frostige Grüße",
+        "Eure Hausmeisterei",
+      ]),
+      txt("wichteln.txt", "02.12.2026 19:40", [
+        "Wichteln 2026 (alle Abteilungen)",
+        "",
+        "Gezogen: Bramble (Lager)",
+        "Budget: 10 Taler",
+        "",
+        "Ideen:",
+        "- Wollsocken (Bramble friert immer)",
+        "- Tasse mit Rentiermotiv",
+        "- Thermoskanne",
+        "",
+        "[x] Thermoskanne gekauft",
+        "[ ] einpacken – Geschenkpapier ist alle?!",
+      ]),
+      txt("rentiere.txt", "17.12.2026 22:05", [
+        "Rentiere – Notizen zum Kennenlernen",
+        "(Twinkle meinte, vorher lesen hilft)",
+        "",
+        "Dasher   schnell. NICHT „Ho Ho Ho“ sagen",
+        "Dancer   tanzt zu allem, einfach mitwippen",
+        "Prancer  Halsband loben! Links ist seine gute Seite",
+        "Vixen    erzählt alles weiter, also nichts erzählen",
+        "Comet    Fäustlinge festhalten (siehe Rundmail 🙄)",
+        "Cupid    Schmatzer einplanen, Taschentuch mitnehmen",
+        "Donner   nicht über das Schnarchen lachen",
+        "Blitzen  langsam bewegen, keine Schneebälle",
+        "Rudolph  Karotten. Viele Karotten.",
+        "",
+        "Mitbringen: 2 kg Karotten, Äpfel, Ersatzfäustlinge",
+      ]),
+      txt("checkliste_schlitten.txt", "17.12.2026 21:48", [
+        "Checkliste Testschlittenfahrt",
+        "",
+        "[x] Kufen gewachst",
+        "[x] Glöckchen gezählt (24, passt)",
+        "[ ] Geschirr für 9 Rentiere – Rudolph nach vorne",
+        "[ ] neues Sitzkissen, das alte ist durch",
+        "[ ] Thermoskanne Kakao",
+        "[ ] Wolldecke",
+        "[ ] Kompass (Navi hat am Nordpol keinen Empfang)",
+        "",
+        "Merke: Bremsen heißt „Brrr“, nicht „Stopp“.",
+        "Rentiere verstehen kein Stopp.",
+      ]),
+      blob("Urlaubsantrag_Januar.docx", "document", "18 KB", "05.12.2026 10:14",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    ]),
+
+    folder("Privat", [
+      txt("einkaufsliste.txt", "16.12.2026 18:22", [
+        "Einkaufen",
+        "",
+        "- Karotten (2 kg, für die Rentiere)",
+        "- Äpfel",
+        "- Kakao (der gute)",
+        "- Sahne",
+        "- Geschenkpapier!!!",
+        "- Tesafilm",
+        "- Zimt, Puderzucker, gemahlene Mandeln",
+        "- Leckerlis für Nordlicht",
+        "- Batterien für die Lichterkette",
+      ]),
+      txt("wunschzettel.txt", "29.11.2026 20:17", [
+        "Mein Wunschzettel 2026",
+        "",
+        "1. Neuer Sattel, braun, passend zum Quadrille-Zeug",
+        "2. Warme Reithandschuhe",
+        "3. Ein Pferd, das bei Volten nicht abkürzt",
+        "4. Einmal ausschlafen",
+        "5. Schneekugel mit Pferdestall drin",
+        "",
+        "(Realistisch bleiben. Punkt 3 wird nix.)",
+      ]),
+      txt("weihnachtsfilme.txt", "01.12.2026 22:48", [
+        "Weihnachtsfilme 2026",
+        "",
+        "[x] Drei Haselnüsse für Aschenbrödel",
+        "[x] Der Grinch",
+        "[ ] Kevin – Allein zu Haus (Pflicht!)",
+        "[ ] Der Polarexpress",
+        "[ ] Tatsächlich... Liebe",
+        "[ ] Die Muppets Weihnachtsgeschichte",
+      ]),
+      txt("passwoerter_NICHT_OEFFNEN.txt", "03.11.2026 17:55", [
+        "Netter Versuch. 🙂",
+      ]),
+    ]),
+
+    txt("notizen.txt", "16.12.2026 21:10", [
+      "- Discord-Status ändern (steht noch auf „im Urlaub“)",
+      "- Geschenkpapier!!!",
+      "- Hufschmied anrufen (Januar)",
+      "- Kakao-Vorrat: kritisch",
+      "- Wer hat meinen Lieblingsbecher? Der mit dem Schimmel drauf.",
+      "- Quadrille-Musik auf dem Handy speichern, nicht nur am PC",
+    ]),
   ]),
 
   folder("Downloads", [
-    file("setup_platzhalter.exe", {
-      kind: "app",
-      size: "48,2 MB",
-      modified: "01.11.2026 10:11",
-      mime: "application/x-msdownload",
-    }),
-    file("archiv.zip", {
-      kind: "archive",
-      size: "3,1 MB",
-      modified: "03.11.2026 19:58",
-      mime: "application/zip",
-    }),
+    blob("StarStable_Setup.exe", "app", "92,4 MB", "03.09.2025 17:41", "application/x-msdownload"),
+    blob("Quadrille_Medley_Wintertraum.mp3", "other", "10,3 MB", "06.12.2026 15:20", "audio/mpeg"),
+    blob("Rentier_Pflegeanleitung.pdf", "document", "1,2 MB", "14.12.2026 09:03", "application/pdf"),
+    blob("Geschenkpapier_Muster.zip", "archive", "6,8 MB", "16.12.2026 19:47", "application/zip"),
   ]),
 
   folder("Bilder", [
@@ -137,41 +277,21 @@ export const ROOT = folder("Igor", [
         src: "/gallery/image.png",
       }),
     ]),
-    file("foto_platzhalter.jpg", {
-      kind: "image",
-      size: "2,4 MB",
-      modified: "10.11.2026 20:05",
-      mime: "image/jpeg",
-      src: "/gallery/root.jpg",
-    }),
   ]),
 
   folder("Videos", [
-    file("video_platzhalter.mp4", {
-      kind: "video",
-      size: "128 MB",
-      modified: "07.11.2026 22:19",
-      mime: "video/mp4",
-    }),
+    blob("quadrille_generalprobe.mp4", "video", "246 MB", "15.12.2026 21:05", "video/mp4"),
+    blob("polarlicht_zeitraffer.mp4", "video", "88 MB", "16.12.2026 23:40", "video/mp4"),
+    blob("dancer_pirouette.mp4", "video", "12 MB", "13.12.2026 15:12", "video/mp4"),
   ]),
 
-  file("log.txt", {
-    kind: "text",
-    size: "2 KB",
-    modified: "13.11.2026 23:31",
-    mime: "text/plain",
-    content: [
-      "[19:00] System gestartet",
-      "[19:02] Benutzer igor angemeldet",
-      "[19:15] Datei geöffnet: notizen.txt",
-      "[19:48] Verbindung zu unbekanntem Gerät",
-      "[20:31] Datei verschoben: platzhalter_2.doc",
-      "[21:07] Papierkorb geleert",
-      "[22:40] Anmeldung fehlgeschlagen (3 Versuche)",
-      "[23:30] Eingehender Anruf: Nummer unterdrückt",
-      "[23:31] System heruntergefahren",
-    ].join("\n"),
-  }),
+  txt("updates.log", "14.12.2026 07:52", [
+    "2026-11-02  Schneeflocken-Bildschirmschoner 2.3 -> 2.4",
+    "2026-11-19  Druckertreiber aktualisiert",
+    "2026-12-01  Sicherheitsupdate Dezember (Neustart erforderlich)",
+    "2026-12-07  Star Stable Launcher 4.12.0",
+    "2026-12-14  Kalender: Feiertage 2027 hinzugefügt",
+  ]),
 ]);
 
 /** Orte in der Seitenleiste. path = Namen vom Wurzelordner aus. */
@@ -189,7 +309,8 @@ export const SIDEBAR = [
   {
     title: "Angeheftet",
     items: [
-      { label: "Projekte", icon: "📌", path: ["Dokumente", "Projekte"] },
+      { label: "Meraki Dressage", icon: "📌", path: ["Dokumente", "Meraki Dressage"] },
+      { label: "Nordpol", icon: "📌", path: ["Dokumente", "Nordpol"] },
     ],
   },
   {
